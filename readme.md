@@ -26,7 +26,7 @@ You can combine this module with `cffractal` (https://forgebox.io/view/cffractal
 ## Requirements
 
 - BoxLang 1+ (the test suite runs with `bx-compat-cfml`, and `bx-orm` for ORM entities)
-- Lucee 5+
+- Lucee 6+
 - Adobe ColdFusion 2023+
 - ColdBox 7+
 

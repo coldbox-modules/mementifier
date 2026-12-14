@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI: Snapshot API docs are now published to a `{version}-snapshot` folder instead of overwriting the `{version}` folder
 - CI: Adobe ORM fixture paths and test application initialization
 - Updated the BoxLang BE server configuration
+- CI: BoxLang tests pin `bx-orm` to 1.x and the test harness pins `cborm` to 5.x
+- Dropped Lucee 5 support. Lucee 6+ is now the minimum Lucee version and the only Lucee engine tested.
 
 ## [3.7.0] - 2025-06-16
 
