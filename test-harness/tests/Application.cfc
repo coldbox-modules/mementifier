@@ -44,6 +44,8 @@ component {
 	this.ormEnabled  = "true";
 	this.ormSettings = {
 		cfclocation           : [ "/root/models" ],
+		// BoxLang prime (no bx-compat-cfml) only reads entityPaths
+		entityPaths           : [ "/root/models" ],
 		logSQL                : true,
 		dbcreate              : "update",
 		dialect               : "org.hibernate.dialect.MySQL5InnoDBDialect",
