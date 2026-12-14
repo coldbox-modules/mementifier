@@ -54,17 +54,19 @@ jobs:
       - name: "Setup Environment Variables For Build Process"
         id: current_version
         run: |
-          echo "VERSION=`cat box.json | jq '.version' -r`" >> $GITHUB_ENV
+          # Read the version before box.json gets the build placeholders
+          MODULE_VERSION=`cat box.json | jq '.version' -r`
+          echo "VERSION=${MODULE_VERSION}" >> $GITHUB_ENV
           box package set version=@build.version@+@build.number@
           # master or snapshot
           echo "Github Ref is $GITHUB_REF"
           echo "BRANCH=master" >> $GITHUB_ENV
-          echo "DOCS_VERSION=`cat box.json | jq '.version' -r`" >> $GITHUB_ENV
+          echo "DOCS_VERSION=${MODULE_VERSION}" >> $GITHUB_ENV
           if [ $GITHUB_REF == 'refs/heads/development' ]
           then
             echo "BRANCH=development" >> $GITHUB_ENV
             # Snapshots publish their API docs to {version}-snapshot, like the binaries
-            echo "DOCS_VERSION=`cat box.json | jq '.version' -r`-snapshot" >> $GITHUB_ENV
+            echo "DOCS_VERSION=${MODULE_VERSION}-snapshot" >> $GITHUB_ENV
           fi
 
       - name: Update changelog [unreleased] with latest version

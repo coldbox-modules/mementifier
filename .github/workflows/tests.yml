@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cfengine: [ "boxlang-cfml@1", "lucee@6", "adobe@2023", "adobe@2025" ]
+        cfengine: [ "boxlang@1", "boxlang-cfml@1", "lucee@6", "adobe@2023", "adobe@2025" ]
         coldboxVersion: [ "^7.0.0" ]
         experimental: [ false ]
         # Experimental: ColdBox BE vs All Engines
@@ -34,6 +34,9 @@ jobs:
             experimental: true
           - coldboxVersion: "be"
             cfengine: "boxlang-cfml@be"
+            experimental: true
+          - coldboxVersion: "be"
+            cfengine: "boxlang@be"
             experimental: true
     steps:
       - name: Checkout Repository
