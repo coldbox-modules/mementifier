@@ -11,10 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Hibernate 6+ (`bx-orm` 2): binary columns were no longer left out of the automatic ORM `defaultIncludes`, because Hibernate has no `BinaryType` class any more. A binary column is now detected by its byte array type.
 - BOX-192 BoxLang: text that begins with `YYYY-MM-DD` made `getMemento()` throw a `Can't cast to DateTime` exception. Such values are now kept as they are.
 
 ### Changed
 
+- CI: all required engines now run on ColdBox 8 only, including BoxLang prime (`boxlang@1`). ColdBox 7 fails on BoxLang without `bx-compat-cfml` with `The key [NAME] was not found in the struct`, because BoxLang class metadata always has an `extends` struct, empty for a class with no parent.
 - CI: Pull request workflow no longer runs twice for every commit
 - CI: Snapshot API docs are now published to a `{version}-snapshot` folder instead of overwriting the `{version}` folder
 - CI: API docs folder now uses the module version instead of the `@build.version@+@build.number@` placeholder
