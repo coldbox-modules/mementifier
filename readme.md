@@ -23,15 +23,30 @@ Welcome to the `mementifier` module.  This module will transform your business o
 
 You can combine this module with `cffractal` (https://forgebox.io/view/cffractal) and build consistent and fast :rocket: object graph transformations.
 
+## Requirements
+
+- BoxLang 1+ (the test suite runs with `bx-compat-cfml`, and `bx-orm` for ORM entities)
+- Lucee 5+
+- Adobe ColdFusion 2023+
+- ColdBox 7+
+
+## Installation
+
+Use CommandBox to install the module into your ColdBox application:
+
+```bash
+box install mementifier
+```
+
 ## Module Settings
 
-Just open your `config/Coldbox.cfc` and add the following settings into the `moduleSettings` struct under the `mementifier` key or create a new `config/modules/mementifier.cfc` in ColdBox 7:
+Just open your `config/ColdBox.cfc` and add the following settings into the `moduleSettings` struct under the `mementifier` key or create a new `config/modules/mementifier.cfc` in ColdBox 7:
 
 ```js
 // module settings - stored in modules.name.settings
 moduleSettings = {
 	mementifier = {
-		// Turn on to use the ISO8601 date/time formatting on all processed date/time properites, else use the masks
+		// Turn on to use the ISO8601 date/time formatting on all processed date/time properties, else use the masks
 		iso8601Format = false,
 		// The default date mask to use for date properties
 		dateMask      = "yyyy-MM-dd",
@@ -55,7 +70,7 @@ moduleSettings = {
 
 ## Usage
 
-The memementifier will listen to WireBox object creations and ORM events in order to inject itself into target objects.  The target object must contain a `this.memento` structure in order for the `mementifier` to inject a `getMemento()` method into the target.  This method will allow you to transform the entity and its relationships into native struct/array/native formats.
+The mementifier will listen to WireBox object creations and ORM events in order to inject itself into target objects.  The target object must contain a `this.memento` structure in order for the `mementifier` to inject a `getMemento()` method into the target.  This method will allow you to transform the entity and its relationships into native struct/array/native formats.
 
 ### `this.memento` Marker
 
@@ -143,6 +158,7 @@ string function getAvatarLink( numeric size=40 ){
 	return variables.avatar.generateLink( getEmail(), arguments.size );
 }
 ```
+
 ##### Includes Aliasing
 
 You may also wish to alias properties or getters in your components to a different name in the generated memento.  You may do this by using a colon with the left hand side as the name of the property or getter ( without the `get` ) and the right hand side as the alias. For example let's say we had a getter of `getLastLoginTime` but we wanted to reference it as `lastLogin` in the memento.  We can do this with aliasing.
@@ -158,7 +174,7 @@ defaultIncludes = [
 
 ##### Nested Includes
 
-The `DefaultIncldues` array can also include **nested** relationships.  So if a `User` has a `Role` relationship and you want to include only the `roleName` property, you can do `role.roleName`.  Every nesting is demarcated with a period (`.`) and you will navigate to the relationship.
+The `defaultIncludes` array can also include **nested** relationships.  So if a `User` has a `Role` relationship and you want to include only the `roleName` property, you can do `role.roleName`.  Every nesting is demarcated with a period (`.`) and you will navigate to the relationship.
 
 ```js
 defaultIncludes = [
@@ -186,7 +202,7 @@ defaultExcludes = [
 
 ##### Nested Excludes
 
-The `DefaultExcludes` array can also declare **nested** relationships.  So if a `User` has a `Role` relationship and you want to exclude the `roleID` property, you can do `role.roleId`.  Every nesting is demarcated with a period (`.`) and you will navigate to the relationship and define what portions of the nested relationship can be excluded out.
+The `defaultExcludes` array can also declare **nested** relationships.  So if a `User` has a `Role` relationship and you want to exclude the `roleID` property, you can do `role.roleId`.  Every nesting is demarcated with a period (`.`) and you will navigate to the relationship and define what portions of the nested relationship can be excluded out.
 
 ```js
 defaultExcludes = [
@@ -237,7 +253,7 @@ mappers = {
 
 ### `getMemento()` Method
 
-Now that you have learned how to define what will be created in your memento, let's discover how to actually get the memento.  The injected method to the business objects has the following signaure:
+Now that you have learned how to define what will be created in your memento, let's discover how to actually get the memento.  The injected method to the business objects has the following signature:
 
 ```js
 struct function getMemento(
@@ -251,13 +267,21 @@ struct function getMemento(
 	string dateMask,
 	string timeMask,
 	string profile = "",
-	boolean autoCastBooleans = true
+	boolean autoCastBooleans
 )
 ```
 
-> You can find the API Docs Here: https://apidocs.ortussolutions.com/coldbox-modules/mementifier/1.0.0/index.html
+> You can find the API Docs Here: https://apidocs.ortussolutions.com/coldbox-modules/mementifier/3.7.0/index.html
 
 As you can see, the memento method has also a way to add dynamic `includes`, `excludes`, `mappers` and `defaults`.  This will allow you to add upon the defaults dynamically.
+
+The `trustedGetters`, `iso8601Format`, `dateMask`, `timeMask` and `autoCastBooleans` arguments have no default in the signature.  If you do not pass them, they are resolved in this order:
+
+1. The argument passed to `getMemento()`
+1. The value in the object's `this.memento` struct
+1. The module setting
+
+The resolved values, and the `profile`, are passed down to every nested object in the graph, so they override the nested objects' own `this.memento` values.
 
 #### Ignoring Defaults
 
@@ -265,7 +289,7 @@ We have also added a way to ignore the default include and exclude lists via the
 
 #### Output Profiles
 
-You can use the `this.memento.profiles` to define many output profiles a part from the defaults includes and excludes.  This is used by using the `profile` argument to the `getMemento()` call.  The mementifier will then pass in the profile argument to the object and it's entire object graph.  If a child of the object graph does NOT have that profile, it will rever to the defaults instead.
+You can use the `this.memento.profiles` to define many output profiles a part from the defaults includes and excludes.  This is used by using the `profile` argument to the `getMemento()` call.  The mementifier will then pass in the profile argument to the object and it's entire object graph.  If a child of the object graph does NOT have that profile, it will revert to the defaults instead.
 
 This is a great way to encapsulate many different output mementifiying options:
 
@@ -374,7 +398,7 @@ struct function getMemento(
 	string dateMask,
 	string timeMask,
 	string profile = "",
-	boolean autoCastBooleans = true
+	boolean autoCastBooleans
 ){
 	// Call mementifier
 	var memento	= this.$getMemento( argumentCollection=arguments );
@@ -388,6 +412,10 @@ struct function getMemento(
 	return memento;
 }
 ```
+
+## Date/Time Handling
+
+Mementifier formats date/time values with the `iso8601Format`, `dateMask` and `timeMask` options.  A value is treated as a date/time when it is a date/time object, or a simple value that starts with `{ts` or with a `YYYY-MM-DD` pattern.  If such a value cannot be used as a date/time (for example the text `"2019-04-06 harbour at dawn"`), it is returned as it is.
 
 ## Timezone Conversions
 
@@ -403,8 +431,8 @@ That's it. Now mementifier will format the date/times with the appropriate selec
 
 This feature was created to assist in support of the cffractal results map format.  It will process an array of objects and create a returning structure with the following specification:
 
-* `results` - An array containing all the unique identifiers from the array of objects processed
-* `resultsMap` - A struct keyed by the unique identifier containing the memento of each of those objects.
+- `results` - An array containing all the unique identifiers from the array of objects processed
+- `resultsMap` - A struct keyed by the unique identifier containing the memento of each of those objects.
 
 Example:
 
@@ -433,13 +461,13 @@ Just inject the results mapper using this WireBox ID: `ResultsMapper@mementifier
 ```js
 /**
  * Construct a memento representation using a results map. This process will iterate over the collection and create a
- * results array with all the identifiers and a struct keyed by identifier of the mememnto data.
+ * results array with all the identifiers and a struct keyed by identifier of the memento data.
  *
  * @collection The target collection
  * @id The identifier key, defaults to `id` for simplicity.
  * @includes The properties array or list to build the memento with alongside the default includes
  * @excludes The properties array or list to exclude from the memento alongside the default excludes
- * @mappers A struct of key-function pairs that will map properties to closures/lambadas to process the item value.  The closure will transform the item value.
+ * @mappers A struct of key-function pairs that will map properties to closures/lambdas to process the item value.  The closure will transform the item value.
  * @defaults A struct of key-value pairs that denotes the default values for properties if they are null, defaults for everything are a blank string.
  * @ignoreDefaults If set to true, default includes and excludes will be ignored and only the incoming `includes` and `excludes` list will be used.
  *
@@ -459,7 +487,7 @@ function process(
 
 ## Auto Cast Booleans
 
-By default, mementifier will evaluate if the incoming value is not numeric and `isBoolean()` and if so, convert it to a Java `Boolean` so when marshalled it will be a `true` or `false=` in the output json.  However we understand this can be annoying or too broad of a stroke, so you can optionally disable it in different levels:
+By default, mementifier will evaluate if the incoming value is not numeric and `isBoolean()` and if so, convert it to a Java `Boolean` so when marshalled it will be a `true` or `false` in the output json.  However we understand this can be annoying or too broad of a stroke, so you can optionally disable it in different levels:
 
 1. Global Setting
 1. Entity Level
