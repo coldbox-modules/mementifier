@@ -18,15 +18,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cfengine: [ "boxlang-cfml@1", "lucee@6", "adobe@2023", "adobe@2025" ]
-        coldboxVersion: [ "^7.0.0" ]
+        cfengine: [ "boxlang@1", "boxlang-cfml@1", "lucee@6", "adobe@2023", "adobe@2025" ]
+        coldboxVersion: [ "^8.0.0" ]
         experimental: [ false ]
         # Experimental: ColdBox BE vs All Engines
         include:
-          # BoxLang prime needs ColdBox 8: ColdBox 7's InterceptorService reads `extends.name` of an empty `extends` struct
-          - coldboxVersion: "^8.0.0"
-            cfengine: "boxlang@1"
-            experimental: false
           - coldboxVersion: "be"
             cfengine: "lucee@6"
             experimental: true
