@@ -65,8 +65,9 @@ If you discover a security vulnerability, please send an email to the Ortus secu
 
 Please make sure your code runs on the following CFML Engines:
 
-- Lucee 5+
-- Adobe ColdFusion 2018+
+- BoxLang 1+
+- Lucee 6+
+- Adobe ColdFusion 2023+
 
 ## Coding Styles & Formatting
 
