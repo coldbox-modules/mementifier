@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - CI: Pull request workflow no longer runs twice for every commit
 - CI: Snapshot API docs are now published to a `{version}-snapshot` folder instead of overwriting the `{version}` folder
+- CI: API docs folder now uses the module version instead of the `@build.version@+@build.number@` placeholder
+- CI: BoxLang prime (`boxlang@1` required, `boxlang@be` experimental) tested without `bx-compat-cfml`
 - CI: Adobe ORM fixture paths and test application initialization
 - Updated the BoxLang BE server configuration
 - CI: BoxLang tests pin `bx-orm` to 1.x and the test harness pins `cborm` to 5.x

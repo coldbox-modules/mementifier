@@ -49,9 +49,12 @@
         "format:check":"cfformat check helpers,models,test-harness/tests/,ModuleConfig.cfc ./.cfformat.json",
         "start:lucee":"server start serverConfigFile=server-lucee@6.json",
         "start:2023":"server start serverConfigFile=server-adobe@2023.json",
+        "start:boxlang":"server start serverConfigFile=server-boxlang@1.json",
         "stop:lucee":"server stop serverConfigFile=server-lucee@6.json",
         "stop:2023":"server stop serverConfigFile=server-adobe@2023.json",
+        "stop:boxlang":"server stop serverConfigFile=server-boxlang@1.json",
         "logs:lucee":"server log serverConfigFile=server-lucee@6.json --follow",
-        "logs:2023":"server log serverConfigFile=server-adobe@2023.json --follow"
+        "logs:2023":"server log serverConfigFile=server-adobe@2023.json --follow",
+        "logs:boxlang":"server log serverConfigFile=server-boxlang@1.json --follow"
     }
 }
