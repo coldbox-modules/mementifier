@@ -311,9 +311,7 @@ component {
 				)
 			) {
 
-				var dateInstance = server.keyExists( "boxlang" )
-									? parseDateTime( thisValue ).toDate()
-									: thisValue;
+				var dateInstance = thisValue;
 
 				try {
 					// Date Test just in case
@@ -458,7 +456,12 @@ component {
 		var typeMap    = arrayReduce(
 			entityMd.getPropertyNames(),
 			function( mdTypes, propertyName, index ){
-				arguments.mdTypes[ arguments.propertyName ] = types[ index ].getClass().getName();
+				var typeName = types[ index ].getClass().getName();
+				// Hibernate 6+ has no BinaryType class: a binary column is a generic basic type that returns a byte array
+				if ( typeName.findNoCase( "BasicTypeImpl" ) && types[ index ].getReturnedClass().getName() == "[B" ) {
+					typeName = "org.hibernate.type.BinaryType";
+				}
+				arguments.mdTypes[ arguments.propertyName ] = typeName;
 				return arguments.mdTypes;
 			},
 			{}

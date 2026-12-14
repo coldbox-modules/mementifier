@@ -40,10 +40,18 @@ component {
 	this.mappings[ "/#request.MODULE_NAME#" ] = moduleRootPath & "#request.MODULE_NAME#";
 
 	// ORM definitions: ENABLE IF NEEDED
-	this.datasource  = "mementifier";
-	this.ormEnabled  = "true";
+	this.datasource = "mementifier";
+	this.ormEnabled = "true";
+
+	// BoxLang prime (no bx-compat-cfml, so no server.coldfusion) has no CFIDE interfaces: use cborm's BoxLang handler
+	ormEventHandler = server.keyExists( "boxlang" ) && !server.keyExists( "coldfusion" )
+	 ? "cborm.models.BXEventHandler"
+	 : "cborm.models.EventHandler";
+
 	this.ormSettings = {
 		cfclocation           : [ "/root/models" ],
+		// BoxLang prime (no bx-compat-cfml) only reads entityPaths
+		entityPaths           : [ "/root/models" ],
 		logSQL                : true,
 		dbcreate              : "update",
 		dialect               : "org.hibernate.dialect.MySQL5InnoDBDialect",
@@ -51,7 +59,7 @@ component {
 		cacheProvider         : "ehcache",
 		flushAtRequestEnd     : false,
 		eventhandling         : true,
-		eventHandler          : "cborm.models.EventHandler",
+		eventHandler          : ormEventHandler,
 		skipcfcWithError      : false
 	};
 

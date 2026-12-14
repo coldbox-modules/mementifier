@@ -9,6 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Hibernate 6+ (`bx-orm` 2): binary columns were no longer left out of the automatic ORM `defaultIncludes`, because Hibernate has no `BinaryType` class any more. A binary column is now detected by its byte array type.
+- BOX-192 BoxLang: text that begins with `YYYY-MM-DD` made `getMemento()` throw a `Can't cast to DateTime` exception. Such values are now kept as they are.
+
+### Changed
+
+- CI: all required engines now run on ColdBox 8 only, including BoxLang prime (`boxlang@1`). ColdBox 7 fails on BoxLang without `bx-compat-cfml` with `The key [NAME] was not found in the struct`, because BoxLang class metadata always has an `extends` struct, empty for a class with no parent.
+- CI: Pull request workflow no longer runs twice for every commit
+- CI: Snapshot API docs are now published to a `{version}-snapshot` folder instead of overwriting the `{version}` folder
+- CI: API docs folder now uses the module version instead of the `@build.version@+@build.number@` placeholder
+- CI: BoxLang prime (`boxlang@1` required, `boxlang@be` experimental) tested without `bx-compat-cfml`
+- CI: Adobe ORM fixture paths and test application initialization
+- Updated the BoxLang BE server configuration
+- CI: BoxLang tests pin `bx-orm` to 1.x and the test harness pins `cborm` to 5.x
+- Dropped Lucee 5 support. Lucee 6+ is now the minimum Lucee version and the only Lucee engine tested.
+
 ## [3.7.0] - 2025-06-16
 
 ### Added
@@ -20,11 +37,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [3.6.1] - 2025-04-06
 
+### Fixed
+
+- BoxLang support for using the Java `SimpleDateFormat` formatters
+- BoxLang: ensure a date instance before calling `getTime()`
+
 ## [3.6.0] - 2025-02-19
 
-## [3.5.0] - 2025-02-19
+### Fixed
 
-## [3.4.0] - 2023-09-18
+- Removed a leftover `writedump()` call
+
+## [3.5.0] - 2025-02-19
 
 ### Fixed
 
@@ -32,8 +56,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- BoxLang certification, pending ORM updates
-- Updated scripts
+- BoxLang certification
+- BoxLang ORM (`bx-orm`) testing
+- Daily test runs
+- Updated scripts and GitHub Actions runners to ubuntu-24.04
 
 ## [3.4.0] - 2023-09-18
 
@@ -49,13 +75,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Github actions update
 - ColdBox 6, 7 Auto testing
 
-## [3.3.1] => 2023-MAR-20
+## [3.3.1] - 2023-03-20
 
 ### Fixed
 
 - `autoCastBooleans` on `getMemento()` was always set to `true`.
 
-## [3.3.0] => 2023-MAR-17
+## [3.3.0] - 2023-03-17
 
 ### Added
 
@@ -63,7 +89,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New `this.memento.autoCastBooleans` so you can turn on/off this feature at an entity level.
 - New `autoCastBooleans` argument to the `getMemento()` to turn on/off this feature for that call only.
 
-## [3.2.0] => 2023-JAN-19
+## [3.2.0] - 2023-01-19
 
 ### Fixed
 
@@ -75,20 +101,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Updated all the GHA actions to newest levels and compatible Java builds.
 
-## [3.1.0] => 2022-NOV-10
+## [3.1.0] - 2022-11-10
 
 ### Added
 
 - Refactored the ORM includes to its own function
 - ORM Includes is only set to `true` if `cborm` has been registered
 
-## [3.0.1] => 2022-OCT-18
+## [3.0.1] - 2022-10-18
 
 ### Fixed
 
 - fix: Use `box:` namespace for CommandBox compatibility
 
-## [3.0.0] => 2022-SEP-22
+## [3.0.0] - 2022-09-22
 
 ### Added
 
@@ -104,7 +130,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Dropped ACF2016
 
-## [2.8.0] => 2022-JAN-11
+## [2.8.0] - 2022-01-11
 
 ### Added
 
@@ -116,19 +142,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Composite keys and no default includes fails (<https://github.com/coldbox-modules/mementifier/pull/24>)
 - Fix mappers for keys not in memento (<https://github.com/coldbox-modules/mementifier/pull/23>)
 
-## [2.7.0] => 2021-JUN-07
+## [2.7.0] - 2021-06-07
 
 ### Added
 
 - New mementifier `profiles`. You can now create multiple output profiles in your `this.memento.profiles` which can be used to mementify your object graph.
 
-## [2.6.0] => 2021-MAY-12
+## [2.6.0] - 2021-05-12
 
 ### Added
 
 - New setting `convertToTimezone` which if you set a timezone, mementifier will convert date/time's to that specific timezone.
 
-## [2.5.0] => 2021-APR-30
+## [2.5.0] - 2021-04-30
 
 ### Added
 
@@ -138,7 +164,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - When using orm with composite keys and no default includes it should look at the metdata for the identifier type not the includes
 
-## [2.4.0] => 2021-MAR-22
+## [2.4.0] - 2021-03-22
 
 ### Added
 
@@ -154,19 +180,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - fix: Correctly apply nested mappers [#20](https://github.com/coldbox-modules/mementifier/pull/20)
 
-## [2.3.0] => 2020-NOV-17
+## [2.3.0] - 2020-11-17
 
 ### Added
 
 - Thanks to @elpete you can now add date/time formatting rules at the `getmemento()` level and the `this.memento` level. Please see the [readme](readme.md) for further information.
 
-## [2.2.1] => 2020-NOV-06
+## [2.2.1] - 2020-11-06
 
 ### Fixed
 
 - Reverted missing `nestedIncludes.len()` for ignore defaults on nested hierarchies.
 
-## [2.2.0] => 2020-NOV-05
+## [2.2.0] - 2020-11-05
 
 ### Added
 
@@ -176,12 +202,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added new formating rules
 - Added github auto publishing on releases
 
-## [2.1.0] => 2020-MAR-10
+## [2.1.0] - 2020-03-10
 
 - `Feature` : Enabled mappers to be called after memento was finalized in order to allow you to build composite properties and non-existent properties on the memento
 - `Feature` : New setting `trustedGetters` to allow you to leverage virtual `getters()` especially on frameworks like Quick. This setting can also be used in the `getMemento()` calls directly or setup in an entity definition.
 
-## [2.0.0] => 2020-JAN-22
+## [2.0.0] - 2020-01-22
 
 ### Features
 
@@ -199,58 +225,58 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed ACF 11 Support
 - ORM Auto includes only marshalls properties instead of everything.
 
-## [1.9.0]
+## [1.9.0] - 2019-08-28
 
 - More Adobe ColdFusion incompatibilities
 
-## [1.8.0]
+## [1.8.0] - 2019-06-21
 
 - Added the `ResultsMapper` model which will create results map a-la cffractal.  Just inject and call via the `process()` method.
 
-## [1.7.1]
+## [1.7.1] - 2019-06-17
 
 - ACF11 Compats
 
-## [1.7.0]
+## [1.7.0] - 2019-05-23
 
 - Allow for `defaultIncludes = [ "*" ]` to introspect the properties of the object automatically instead of writing all properties manually.
 
-## [1.6.0]
+## [1.6.0] - 2019-05-08
 
 - Allow for arrays of complex objects that don't have mementos
 - ACF11 Incompats due to member functions
 
-## [1.5.0]
+## [1.5.0] - 2019-02-08
 
 - Only process memento based objects from WireBox.
 
-## [1.4.1]
+## [1.4.1] - 2019-02-07
 
 - Wrong date formatting pattern for Java SimpleDateFormat
 
-## [1.4.0]
+## [1.4.0] - 2019-01-30
 
 - New setting: `ormAutoIncludes` which defaults to `true`.  If enabled, and an ORM entity does not have any includes defined, we will automatically include all ORM properties including relationships.
 
-## [1.3.0]
+## [1.3.0] - 2019-01-14
 
 - ACF Incompatibilities
 - Ensure result item
 
-## [1.1.1]
+## [1.2.0] - 2018-12-18
 
 - Fixes on non-existent properties
 
-## [1.1.0]
+## [1.1.0] - 2018-12-17
 
 - Major performance boosts
 - Lucee issues with degradation over time
 
-## [1.0.1]
+## [1.0.1] - 2018-11-26
 
 - Fix on WireBox target detection
 
-## [1.0.0]
+## [1.0.0] - 2018-11-20
 
 - First iteration of this module
 
@@ -259,4 +285,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [3.6.1]: https://github.com/coldbox-modules/mementifier/compare/v3.6.0...v3.6.1
 [3.6.0]: https://github.com/coldbox-modules/mementifier/compare/v3.5.0...v3.6.0
 [3.5.0]: https://github.com/coldbox-modules/mementifier/compare/v3.4.0...v3.5.0
-[3.4.0]: https://github.com/coldbox-modules/mementifier/compare/4493ce21379f1dbe045c897b70193cea56c2da22...v3.4.0
+[3.4.0]: https://github.com/coldbox-modules/mementifier/compare/v3.3.1...v3.4.0
+[3.3.1]: https://github.com/coldbox-modules/mementifier/compare/v3.3.0...v3.3.1
+[3.3.0]: https://github.com/coldbox-modules/mementifier/compare/v3.2.0...v3.3.0
+[3.2.0]: https://github.com/coldbox-modules/mementifier/compare/v3.1.0...v3.2.0
+[3.1.0]: https://github.com/coldbox-modules/mementifier/compare/v3.0.1...v3.1.0
+[3.0.1]: https://github.com/coldbox-modules/mementifier/compare/v3.0.0...v3.0.1
+[3.0.0]: https://github.com/coldbox-modules/mementifier/compare/v2.8.0...v3.0.0
+[2.8.0]: https://github.com/coldbox-modules/mementifier/compare/v2.7.0...v2.8.0
+[2.7.0]: https://github.com/coldbox-modules/mementifier/compare/v2.6.0...v2.7.0
+[2.6.0]: https://github.com/coldbox-modules/mementifier/compare/v2.5.0...v2.6.0
+[2.5.0]: https://github.com/coldbox-modules/mementifier/compare/v2.4.0...v2.5.0
+[2.4.0]: https://github.com/coldbox-modules/mementifier/compare/v2.3.0...v2.4.0
+[2.3.0]: https://github.com/coldbox-modules/mementifier/compare/v2.2.1...v2.3.0
+[2.2.1]: https://github.com/coldbox-modules/mementifier/compare/v2.2.0...v2.2.1
+[2.2.0]: https://github.com/coldbox-modules/mementifier/compare/v2.1.0...v2.2.0
+[2.1.0]: https://github.com/coldbox-modules/mementifier/compare/v2.0.0...v2.1.0
+[2.0.0]: https://github.com/coldbox-modules/mementifier/compare/v1.9.0...v2.0.0
+[1.9.0]: https://github.com/coldbox-modules/mementifier/compare/v1.8.0...v1.9.0
+[1.8.0]: https://github.com/coldbox-modules/mementifier/compare/v1.7.1...v1.8.0
+[1.7.1]: https://github.com/coldbox-modules/mementifier/compare/v1.7.0...v1.7.1
+[1.7.0]: https://github.com/coldbox-modules/mementifier/compare/v1.6.0...v1.7.0
+[1.6.0]: https://github.com/coldbox-modules/mementifier/compare/v1.5.0...v1.6.0
+[1.5.0]: https://github.com/coldbox-modules/mementifier/compare/v1.4.1...v1.5.0
+[1.4.1]: https://github.com/coldbox-modules/mementifier/compare/v1.4.0...v1.4.1
+[1.4.0]: https://github.com/coldbox-modules/mementifier/compare/v1.3.0...v1.4.0
+[1.3.0]: https://github.com/coldbox-modules/mementifier/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/coldbox-modules/mementifier/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/coldbox-modules/mementifier/compare/v1.0.1...v1.1.0
+[1.0.1]: https://github.com/coldbox-modules/mementifier/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/coldbox-modules/mementifier/releases/tag/v1.0.0
